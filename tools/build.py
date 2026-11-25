@@ -47,8 +47,8 @@ def webpage(path, name, description, kind="WebPage"):
 # og_title and og_desc default to title and desc.
 PAGES = [
     dict(path="", title="Skiff: the multi-agent coding terminal for Claude Code, Codex and more",
-         desc="Run Claude Code, Codex, Gemini CLI and more in parallel on Linux and macOS. Admiral hands tasks to your agents and project Skippers and collects the results.",
-         og_desc="A terminal for coding agents on Linux and macOS. Run Claude Code, Codex, Gemini CLI and more in parallel across projects and Git worktrees. Your agents send each other tasks: Admiral hands work to agents and project Skippers and collects the results.",
+         desc="Run Claude Code, Codex, Grok and more in parallel on Linux and macOS. Admiral hands tasks to your agents and project Skippers and collects the results.",
+         og_desc="A terminal for coding agents on Linux and macOS. Run Claude Code, Codex, Grok and more in parallel across projects and Git worktrees. Your agents send each other tasks: Admiral hands work to agents and project Skippers and collects the results.",
          ld=APP),
     dict(path="download/", title="Download Skiff", desc="Download Skiff for Linux x86_64 (.deb, .rpm, AppImage) and macOS on Apple Silicon (.dmg). Free and open source under the MIT license.",
          og_desc="Skiff for Linux x86_64 (.deb, .rpm, AppImage) and macOS on Apple Silicon (.dmg).", ld=APP),
@@ -64,10 +64,6 @@ PAGES = [
          og_title="Run Codex CLI sessions side by side on Linux and macOS",
          desc="Run Codex CLI next to Claude Code and other agents on Linux and macOS. Sessions sit in Git worktrees and flag when they need approval. Free and open source.",
          og_desc="A free, open-source desktop app for Codex CLI and other coding agents. Sessions in Git worktrees, approval and finished flags, and sessions that keep running after you close the window."),
-    dict(path="gemini-cli/", title="Run Gemini CLI and Antigravity CLI side by side | Skiff",
-         og_title="Run Gemini CLI and Antigravity CLI side by side",
-         desc="Run Antigravity CLI or Gemini CLI next to Claude Code and Codex on Linux and macOS. Sessions sit in Git worktrees and flag approvals. Free and open source.",
-         og_desc="A free, open-source desktop app for Google's Antigravity CLI, Gemini CLI and other coding agents. Sessions in Git worktrees, approval and finished flags, and sessions that keep running after you close the window."),
     dict(path="grok-cli/", title="Run Grok Build CLI sessions side by side on Linux and macOS | Skiff",
          og_title="Run Grok Build CLI sessions side by side on Linux and macOS",
          desc="Run xAI's Grok Build CLI next to Claude Code and Codex on Linux and macOS. Sessions sit in Git worktrees and ring when they need approval. Free, open source.",
@@ -149,7 +145,7 @@ PAGES = [
 
 # The pages without their own JSON-LD: the agent pages, the gallery and support.
 for _p in PAGES:
-    if "ld" not in _p and _p["path"] in ("gallery/", "support/", "claude-code/", "codex/", "gemini-cli/", "grok-cli/", "opencode/"):
+    if "ld" not in _p and _p["path"] in ("gallery/", "support/", "claude-code/", "codex/", "grok-cli/", "opencode/"):
         _p["ld"] = webpage(_p["path"], _p.get("og_title", _p["title"]), _p["desc"],
                            "ContactPage" if _p["path"] == "support/" else "WebPage")
 
