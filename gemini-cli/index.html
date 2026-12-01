@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run Gemini CLI and Antigravity CLI side by side | Skiff</title>
+<meta name="description" content="Run Antigravity CLI or Gemini CLI next to Claude Code and Codex on Linux and macOS. Sessions sit in Git worktrees and flag approvals. Free and open source.">
+<meta property="og:title" content="Run Gemini CLI and Antigravity CLI side by side">
+<meta property="og:description" content="A free, open-source desktop app for Google's Antigravity CLI, Gemini CLI and other coding agents. Sessions in Git worktrees, approval and finished flags, and sessions that keep running after you close the window.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skiff">
+<meta property="og:url" content="https://skiff.solutionscay.com/gemini-cli/">
+<meta property="og:image" content="https://skiff.solutionscay.com/social-preview.png?v=7">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Skiff: the multi-agent coding terminal">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://skiff.solutionscay.com/gemini-cli/">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=00f392c7">
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="WBND0Nn9GdlmCPxIRT8H3Q" async></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Run Gemini CLI and Antigravity CLI side by side","description":"Run Antigravity CLI or Gemini CLI next to Claude Code and Codex on Linux and macOS. Sessions sit in Git worktrees and flag approvals. Free and open source.","url":"https://skiff.solutionscay.com/gemini-cli/","about":{"@type":"SoftwareApplication","name":"Skiff","url":"https://skiff.solutionscay.com/"},"publisher":{"@type":"Organization","name":"Solutions Cay LLC","url":"https://solutionscay.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Skiff","item":"https://skiff.solutionscay.com/"},{"@type":"ListItem","position":2,"name":"Run Gemini CLI and Antigravity CLI side by side","item":"https://skiff.solutionscay.com/gemini-cli/"}]}}
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="../"><img src="../skiff.png" alt="">Skiff</a>
+    <nav aria-label="Main">
+      <a href="../download/">Download</a>
+      <a href="../guides/">Guides</a>
+      <a href="https://github.com/solutionscay/skiff/wiki">Wiki</a>
+      <a href="https://github.com/solutionscay/skiff">GitHub</a>
+      <a href="../support/">Support</a>
+      <a href="https://buy.stripe.com/6oU4gz5Ejb4hgsm9mRcZa04">Tip</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main">
+        <a href="../download/">Download</a>
+        <a href="../guides/">Guides</a>
+        <a href="https://github.com/solutionscay/skiff/wiki">Wiki</a>
+        <a href="https://github.com/solutionscay/skiff">GitHub</a>
+        <a href="../support/">Support</a>
+        <a href="https://buy.stripe.com/6oU4gz5Ejb4hgsm9mRcZa04">Tip</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>Run Google's coding agents with the rest.</h1>
+    <p>Antigravity CLI (<code>agy</code>) and Gemini CLI (<code>gemini</code>) both run in a terminal. Skiff is a desktop app for Linux and macOS that runs many terminals at once, next to Claude Code, Codex or any other command line. Each session sits under the project and Git worktree it works in.</p>
+    <div class="get">
+      <a class="btn main" href="../download/">Download Skiff</a>
+      <a class="btn" href="https://github.com/solutionscay/skiff">Source on GitHub</a>
+    </div>
+    <div class="ver">Free · MIT license · Linux x86_64 · macOS Apple Silicon</div>
+  </div>
+
+  <figure class="shot" style="margin:0">
+    <img src="../shots/v1.7.1-antigravity.webp" width="1600" height="900" alt="Skiff v1.7.1 on Linux: Antigravity CLI writes form copy next to Claude Code in the harbor checkout-form worktree. The sidebar lists the worktree's changed files.">
+  </figure>
+  <p class="caption"><span class="tag">v1.7.1</span>Antigravity CLI next to Claude Code, with the worktree's changed files in the sidebar.</p>
+
+  <section>
+    <h2>What Skiff adds</h2>
+    <p class="lead">Skiff's Gemini entry starts <code>agy</code> by default. Set its command to <code>gemini</code> in Settings to run Gemini CLI. Either tool runs unchanged.</p>
+    <div class="grid">
+      <div class="cell">
+        <h3>Gemini beside other agents</h3>
+        <p>Put up to four sessions in a named group, from any mix of agents. One can write while another reviews.</p>
+      </div>
+      <div class="cell">
+        <h3>One worktree per task</h3>
+        <p>Make Git worktrees in Skiff and start a session in each one, so parallel tasks don't edit the same files.</p>
+      </div>
+      <div class="cell">
+        <h3>A bell when Gemini asks</h3>
+        <p>Skiff reads the approval prompts of both Antigravity CLI and Gemini CLI from the screen and rings a bell on that session. A flag means it finished while you were elsewhere.</p>
+      </div>
+      <div class="cell">
+        <h3>Close the window, keep working</h3>
+        <p>A daemon, <code>skiffd</code>, owns every terminal. The agent keeps going after you close Skiff. Open it again and each terminal shows its last screen.</p>
+      </div>
+      <div class="cell">
+        <h3>Changed files and diffs</h3>
+        <p>Each worktree lists the files the agent changed. Select one to see the diff. Double-click it to open the file in your own editor.</p>
+      </div>
+      <div class="cell">
+        <h3>Agents that start agents</h3>
+        <p>The <code>skiff</code> command lets an agent start more sessions, type into them and wait for them to finish.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Your setup stays yours</h2>
+    <p class="lead">Skiff installs no hooks and writes nothing into the agent's configuration. It runs the CLI you signed in to, with your own Google account or API key.</p>
+  </section>
+
+  <section>
+    <h2>Start in four steps</h2>
+    <ol class="steps">
+      <li>Install Antigravity CLI from <a href="https://antigravity.google/">antigravity.google</a>, or Gemini CLI from <a href="https://geminicli.com/">geminicli.com</a>, and sign in.</li>
+      <li><a href="../download/">Download Skiff</a> for Linux (<code>.deb</code>, <code>.rpm</code> or AppImage) or macOS on Apple Silicon.</li>
+      <li>Add a project. A project is a Git repository or a plain folder. Make a worktree in a repository if you want an isolated branch. If you use Gemini CLI, set the Gemini command to <code>gemini</code> in Settings.</li>
+      <li>Open the project's ⋯ menu, or click + on the worktree, and start a Gemini session. Add another agent to the same group when you want a second opinion.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Ask your agent</h2>
+    <p class="lead">You don't type <code>skiff</code> commands yourself. Ask Admiral, the Skiff agent, in plain words:</p>
+    <blockquote class="ask">Open a Gemini next to me and ask it to review the uncommitted changes. Tell me what it finds.</blockquote>
+    <p class="lead">Admiral runs the commands, waits for the other session and reports back. It learns how from the <a href="https://github.com/solutionscay/skiff/tree/main/.agents/skills/skiff-cli">skiff-cli skill</a>, which Skiff sets up in Admiral's folder and in the Skipper folders. Any other agent can run the same commands once it has the skill. Skiff does not add it to their configuration.</p>
+    <details class="cmds">
+      <summary>What the agent runs</summary>
+      <pre class="term">skiff new --agent gemini --name gemini-review --group .
+skiff wait gemini-review --for idle
+skiff send gemini-review "Review the uncommitted changes" --enter
+skiff wait gemini-review --for idle
+skiff peek gemini-review</pre>
+      <p class="note">In a Skiff pane, a wait stops after 45 seconds. On a timeout, the agent reads the screen and waits again. The full list is on the <a href="https://github.com/solutionscay/skiff/wiki/CLI">CLI page</a>.</p>
+    </details>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <dl class="faq">
+      <dt>Antigravity CLI or Gemini CLI?</dt>
+      <dd>Skiff supports both under its Gemini entry. It starts <code>agy</code> by default. Change the command in Settings to <code>gemini</code> for Gemini CLI, or add the other one as your own agent to run both.</dd>
+      <dt>Does it work with my Google account?</dt>
+      <dd>Yes. Skiff starts the same command you run in a terminal, so it uses whatever login that command already has.</dd>
+      <dt>Can I run other agents at the same time?</dt>
+      <dd>Yes. Skiff also comes with Claude Code, Codex, Grok, OpenCode, Hermes and Kimi, and you can add any other command. See <a href="../claude-code/">Claude Code</a> and <a href="../codex/">Codex</a> in Skiff.</dd>
+      <dt>What does it cost?</dt>
+      <dd>Nothing. Skiff is open source under the MIT license.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Skiff · MIT license · © 2026 Solutions Cay LLC</span>
+    <a href="https://github.com/solutionscay/skiff">GitHub</a>
+    <a href="https://github.com/solutionscay/skiff/wiki">Wiki</a>
+    <a href="https://www.youtube.com/playlist?list=PLFZ-W0mLJPqY">YouTube</a>
+    <a href="https://github.com/solutionscay/skiff/issues">Issues</a>
+    <a href="../support/">Support</a>
+    <a href="../gallery/">Screenshots</a>
+    <a href="https://buy.stripe.com/6oU4gz5Ejb4hgsm9mRcZa04">Tip</a>
+  </div>
+</footer>
+</body>
+</html>
