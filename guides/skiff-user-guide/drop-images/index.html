@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drop images | Skiff user guide</title>
-<meta name="description" content="How to give an agent an image in Skiff: drop or paste it on a pane, and find it again in the images library.">
+<meta name="description" content="How to give an agent an image or a file in Skiff: drop or paste it on a pane, and find it again in the Files library.">
 <meta property="og:title" content="Drop images">
-<meta property="og:description" content="How to give an agent an image in Skiff: drop or paste it on a pane, and find it again in the images library.">
+<meta property="og:description" content="How to give an agent an image or a file in Skiff: drop or paste it on a pane, and find it again in the Files library.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Skiff">
 <meta property="og:url" content="https://skiff.solutionscay.com/guides/skiff-user-guide/drop-images/">
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="../../../guides/skiff-user-guide/guide.css?v=bf780e4e">
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="WBND0Nn9GdlmCPxIRT8H3Q" async></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"Drop images","description":"How to give an agent an image in Skiff: drop or paste it on a pane, and find it again in the images library.","datePublished":"2026-10-29","dateModified":"2026-10-29","author":{"@type":"Organization","name":"Solutions Cay LLC","url":"https://solutionscay.com/"},"mainEntityOfPage":"https://skiff.solutionscay.com/guides/skiff-user-guide/drop-images/"}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Drop images","description":"How to give an agent an image or a file in Skiff: drop or paste it on a pane, and find it again in the Files library.","datePublished":"2026-10-29","dateModified":"2026-12-01","author":{"@type":"Organization","name":"Solutions Cay LLC","url":"https://solutionscay.com/"},"mainEntityOfPage":"https://skiff.solutionscay.com/guides/skiff-user-guide/drop-images/"}
 </script>
 </head>
 <body>
@@ -57,39 +57,39 @@
 <main class="wrap ug">
   <div class="page-head">
     <h1>Drop images</h1>
-    <p>An agent can read an image when it has its path. Drop an image on a pane and Skiff types the path for you. Every image you drop or paste goes to one library on this computer, so any session can use it again.</p>
-    <div class="ver">Chapter 6 of 10 · <a href="../">Skiff user guide</a></div>
+    <p>An agent can read an image or a file when it has its path. Drop it on a pane and Skiff types the path for you. Every file you drop or paste goes to one library, the Files library, on the Host of the pane, so any session can use it again.</p>
+    <div class="ver">Chapter 6 of 11 · <a href="../">Skiff user guide</a></div>
   </div>
 
   <section>
     <h2>Drop or paste</h2>
     <ol class="steps">
       <li>Drag a file from your file manager or another app over a pane. The pane shows a frame and a label: <em>Type the path</em>, or the number of paths.</li>
-      <li>Drop it. Skiff copies an image to the library and types the path of the copy into the pane, with a space after it. Other files keep their own path. Then type your prompt and press <kbd>Enter</kbd>.</li>
-      <li>Or paste with <kbd>Ctrl+Shift+V</kbd> (<kbd>⌘V</kbd> on macOS). Text pastes as text. An image on the clipboard is saved as a PNG named <em>Pasted image</em>, and its path is typed. Bare <kbd>Ctrl+V</kbd> stays with the terminal.</li>
+      <li>Drop it. Skiff copies the file to the library and types the path of the copy into the pane, with a space after it. A folder keeps its own path. Then type your prompt and press <kbd>Enter</kbd>.</li>
+      <li>Or paste with <kbd>Ctrl+Shift+V</kbd> (<kbd>⌘V</kbd> on macOS). Text pastes as text. A file list on the clipboard does what a drop does. An image on the clipboard is saved as a PNG named <em>Pasted image</em>, and its path is typed. Bare <kbd>Ctrl+V</kbd> stays with the terminal.</li>
       <li>Drop several files at once. Each gets its own path.</li>
     </ol>
     <figure class="ug-fig">
       <a class="shot" href="../../../shots/guide-drop.webp"><img src="../../../shots/guide-drop.webp" width="1600" height="900" alt="Two files dragged over the Rate limit middleware pane. The pane body has a blue frame and a label that reads Type 2 paths."></a>
       <figcaption>Files over a pane. The drop types their paths into the agent's prompt.</figcaption>
     </figure>
-    <p class="ug-note">Skiff knows an image by its first bytes, not by its name. An image over 50 MB is not copied: Skiff types its own path. When Skiff starts Claude Code, it gives it read access to the library folder.</p>
+    <p class="ug-note">Skiff knows an image by its first bytes, not by its name. A file over the size limit, 100 MB by default, is not copied: Skiff types its own path. Change the limit in <span class="path">Settings › Files › Size limit</span>. On a remote Host, the files go to that Host's library, and the pane shows the upload. When Skiff starts Claude Code, it gives it read access to the library folder.</p>
   </section>
 
   <section>
     <h2>The library</h2>
     <ol class="steps">
-      <li>Point at a pane header. Its image button shows the newest image. Click it to open the library under the header. <span class="path">Images…</span> in the pane's right-click menu, in the <span class="path">Edit</span> menu and in the palette opens it too.</li>
-      <li>Pinned images come first under <span class="path">PINNED</span>, then the rest under <span class="path">RECENT</span>, newest first. Each row shows the image, its name, and the session that last got it. Type in the search field to filter the list.</li>
-      <li>Point at a row for its actions. <span class="path">Insert</span> (<kbd>I</kbd>) types the path into the focused pane. <span class="path">Pin</span> (<kbd>P</kbd>) keeps the image when Skiff flushes the library. <span class="path">Copy path</span> (<kbd>C</kbd>) copies it. <span class="path">×</span> (<kbd>Delete</kbd>) deletes the file.</li>
-      <li>Click a row, or press <kbd>Enter</kbd>, to open the image in the app from <span class="path">Settings › Open with › Images</span>. <kbd>Up</kbd> and <kbd>Down</kbd> move the lit row. <kbd>Esc</kbd> closes the library.</li>
-      <li>Drag an image from the library onto any pane to insert its path there.</li>
+      <li>Click <span class="path">File › Files…</span>, or press <kbd>Ctrl+Alt+Shift+F</kbd>. The library opens in a dialog in the middle of the window. <span class="path">Files…</span> in the pane's right-click menu and in the palette opens it too. It shows the library of the focused Host.</li>
+      <li>Every file shows as a tile: a thumbnail, or a type icon for a file that is not an image, then its name, time, the session that last got it and its size. Pinned files come first under <span class="path">Pinned</span>, then the rest under <span class="path">Recent</span>, newest first.</li>
+      <li>Type to search the files. <kbd>Down</kbd> goes from the search into the grid, and the arrows move from tile to tile.</li>
+      <li>Click a tile to select it. <kbd>Ctrl</kbd>+click (<kbd>⌘</kbd> on macOS) adds a tile, <kbd>Shift</kbd>+click selects a range.</li>
+      <li><span class="path">Insert</span> (<kbd>Enter</kbd> or <kbd>I</kbd>, or a double-click) types the selected paths into the pane that had focus, and closes the dialog. <span class="path">Pin</span> (<kbd>P</kbd>) keeps the files when Skiff flushes the library. <span class="path">Copy path</span> (<kbd>C</kbd>) copies the paths. <span class="path">Delete</span> removes the files. <kbd>Esc</kbd> closes the dialog.</li>
     </ol>
     <figure class="ug-fig">
-      <a class="shot" href="../../../shots/guide-images-library.webp"><img src="../../../shots/guide-images-library.webp" width="1600" height="900" loading="lazy" alt="The Images library open under the header of the Rate limit middleware pane. A search field, then PINNED with two rows and RECENT with three. The first row, error-page-mock.png, shows the actions Insert, Unpin, Copy path and a delete button. Each row names the project and the session that last used the image."></a>
-      <figcaption>The library under a pane header. Insert types the path into the focused pane.</figcaption>
+      <a class="shot" href="../../../shots/guide-images-library.webp"><img src="../../../shots/guide-images-library.webp" width="1600" height="900" loading="lazy" alt="The Images library as it looked before v2, open under the header of the Rate limit middleware pane. A search field, then PINNED with two rows and RECENT with three. The first row, error-page-mock.png, shows the actions Insert, Unpin, Copy path and a delete button. Each row names the project and the session that last used the image."></a>
+      <figcaption>The library in an earlier version, when it opened under a pane header. It is now a dialog from File › Files….</figcaption>
     </figure>
-    <p class="ug-note">The library is the <span class="path">cache</span> folder in the Skiff agent's folder. <span class="path">Settings › Images</span> shows it as a gallery, and <span class="path">Settings › Disk use</span> flushes it. See <a href="../settings/">chapter 9</a>.</p>
+    <p class="ug-note">The library is the <span class="path">cache</span> folder in the Skiff agent's folder. <span class="path">Settings › Files</span> shows it as a gallery, and <span class="path">Settings › Disk use</span> flushes it. See <a href="../settings/">chapter 9</a>.</p>
   </section>
 
   <nav class="ug-nav">

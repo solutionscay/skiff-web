@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hosts: agents on your servers | Skiff user guide</title>
+<meta name="description" content="How to add a server to Skiff over SSH, pass its check list, and work with agents on several Hosts at once from one window.">
+<meta property="og:title" content="Hosts: agents on your servers">
+<meta property="og:description" content="How to add a server to Skiff over SSH, pass its check list, and work with agents on several Hosts at once from one window.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Skiff">
+<meta property="og:url" content="https://skiff.solutionscay.com/guides/skiff-user-guide/hosts/">
+<meta property="og:image" content="https://skiff.solutionscay.com/social-preview.png?v=7">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Skiff: the multi-agent coding terminal">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://skiff.solutionscay.com/guides/skiff-user-guide/hosts/">
+<link rel="icon" href="../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../site.css?v=00f392c7">
+<link rel="stylesheet" href="../../../guides/skiff-user-guide/guide.css?v=bf780e4e">
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="WBND0Nn9GdlmCPxIRT8H3Q" async></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Hosts: agents on your servers","description":"How to add a server to Skiff over SSH, pass its check list, and work with agents on several Hosts at once from one window.","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"Solutions Cay LLC","url":"https://solutionscay.com/"},"mainEntityOfPage":"https://skiff.solutionscay.com/guides/skiff-user-guide/hosts/"}
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="../../../"><img src="../../../skiff.png" alt="">Skiff</a>
+    <nav aria-label="Main">
+      <a href="../../../download/">Download</a>
+      <a href="../../../guides/">Guides</a>
+      <a href="https://github.com/solutionscay/skiff/wiki">Wiki</a>
+      <a href="https://github.com/solutionscay/skiff">GitHub</a>
+      <a href="../../../support/">Support</a>
+      <a href="https://buy.stripe.com/6oU4gz5Ejb4hgsm9mRcZa04">Tip</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main">
+        <a href="../../../download/">Download</a>
+        <a href="../../../guides/">Guides</a>
+        <a href="https://github.com/solutionscay/skiff/wiki">Wiki</a>
+        <a href="https://github.com/solutionscay/skiff">GitHub</a>
+        <a href="../../../support/">Support</a>
+        <a href="https://buy.stripe.com/6oU4gz5Ejb4hgsm9mRcZa04">Tip</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main class="wrap ug">
+  <div class="page-head">
+    <h1>Hosts: agents on your servers</h1>
+    <p>A Host is a computer and account that runs Skiff sessions. This computer is always the first one. Add a server you reach over SSH, and Skiff sets itself up there. Its projects, sessions, Skippers and ledger show in the same window as this computer's, and the agents keep running on the server when you close the app.</p>
+    <div class="ver">Chapter 11 of 11 · <a href="../">Skiff user guide</a></div>
+  </div>
+
+  <section>
+    <h2>Add a server</h2>
+    <ol class="steps">
+      <li>Open <span class="path">Settings › Hosts</span> and click <span class="path">Add SSH Host…</span>. Or click the Host in the top bar to open the Hosts panel, and click <span class="path">Add SSH Host…</span> there.</li>
+      <li>The page lists the hosts in your SSH config, with where each one goes. Click <span class="path">Connect</span> on a row. Skiff saves the Host and runs the check list.</li>
+      <li>For a server that is not in your SSH config, click <span class="path">Other server…</span> and type its name or address. <span class="path">Name</span>, <span class="path">User</span> and <span class="path">Port</span> are optional. Then click <span class="path">Connect</span>.</li>
+    </ol>
+    <p class="ug-note">The server can run Linux or macOS, on x86_64 or ARM64. Skiff needs no admin rights there.</p>
+  </section>
+
+  <section>
+    <h2>The check list</h2>
+    <p class="lead">The check list shows one row for each check, in order. A row that Skiff can fix has a button.</p>
+    <ol class="steps">
+      <li><span class="path">Reach the server</span> and <span class="path">Host key</span>. For a new key, click <span class="path">Trust this key…</span>. A changed key shows the old key and the new one, and Skiff does not connect until you replace it.</li>
+      <li><span class="path">Log in without a prompt</span>. Skiff needs a key that works with no password prompt. <span class="path">Make key…</span> makes one, <span class="path">Install key…</span> asks once for your password on the server and adds your key, and <span class="path">Unlock key…</span> adds a key with a passphrase to the SSH agent. Skiff does not store the password.</li>
+      <li><span class="path">Skiff on the server</span>. Click <span class="path">Install Skiff…</span>. Skiff gets the server bundle of its own version, checks its signature, puts it in your home folder on the server and starts <span class="path">skiffd</span> and <span class="path">skiff-host</span>. The dialog shows each step.</li>
+      <li>The other rows check the sessions service, socket forwarding, the version on each side, the projects service, and that Skiff keeps running after you log out. <span class="path">Start</span> and <span class="path">Turn on…</span> fix what they can.</li>
+      <li>When the checks pass, click <span class="path">Connect to</span> and the Host's name.</li>
+    </ol>
+    <p class="ug-note">To install from a shell on the server instead, see <a href="../../../download/#server">On a server</a> on the download page. Then add the server here.</p>
+  </section>
+
+  <section>
+    <h2>Work on several Hosts at once</h2>
+    <ol class="steps">
+      <li>Click the Host in the top bar to open the Hosts panel. Each Host has a row with its state and a button: <span class="path">Connect</span>, <span class="path">Cancel</span> or <span class="path">Disconnect</span>. A disconnect closes the Host's tree, and its sessions keep running on the Host.</li>
+      <li>Each connected Host has its own tree in the side panel. With two or more, each tree has a head with the Host's name and state. Click the head to fold or open the tree. A folded head counts the sessions that wait, work and are unread.</li>
+      <li>Click in a Host's tree to make it the focused Host. The terminal area, the top bar and the Host pages of Settings then show that Host. The window title reads <em>Skiff — </em> and the Host's name.</li>
+      <li>Add a project or start a session while a Host is focused, and it goes on that Host. The folder picker opens on the Host's folders.</li>
+      <li><kbd>Ctrl+Shift+J</kbd> and a click on a notification go to a waiting session on any connected Host. <a href="../focus-mode-and-mission-control/">Mission control</a> shows a frame for each Host in Crew, and a block of lanes for each Host in the Recorder.</li>
+    </ol>
+    <p class="ug-note">When Skiff starts, it connects again to the Hosts that were connected when it stopped. When a connection drops, Skiff tries again by itself, first after 1 second and then less often, up to every 30 seconds.</p>
+  </section>
+
+  <section>
+    <h2>Settings › Hosts</h2>
+    <ol class="steps">
+      <li>Each row is one Host, with the columns <span class="path">Name</span>, <span class="path">Server</span>, <span class="path">Skiff</span>, <span class="path">Auto update</span> and <span class="path">State</span>. A check mark shows the focused Host.</li>
+      <li>Click a row, or press <kbd>Enter</kbd>, to open its check list.</li>
+      <li>The row's <span class="path">⋯</span>, or a right-click, opens its menu: <span class="path">Check</span>, <span class="path">Update Skiff…</span>, <span class="path">Auto update</span>, <span class="path">Edit…</span>, <span class="path">Rename…</span> and <span class="path">Remove…</span>.</li>
+      <li><span class="path">Update Skiff…</span> moves the server to the version of this computer. The sessions keep running. <span class="path">Auto update</span> is on by default: Skiff updates an older install it made when it connects, and an automatic update never ends sessions.</li>
+      <li><span class="path">Remove…</span> removes the Host from this computer. Its sessions keep running on the server. If Skiff installed Skiff there, a switch can also uninstall it.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What stays on this computer</h2>
+    <p class="lead">The Host pages of Settings (Agents, Usage, Skippers, Task types, Schedules, Sessions, Disk use and Files) show the focused Host, under a band with its name, and changes go to that Host. Appearance, Open with and the Hosts list stay on this computer.</p>
+    <p class="lead">A file from a Host opens as a read-only copy on this computer, in the app that Settings › Open with names. A file you drop on a Host's pane goes to that Host. Skipper faces are set on this computer only.</p>
+    <p class="ug-note">The <a href="https://github.com/solutionscay/skiff/wiki/Hosts">Hosts page</a> on the wiki has every check, button and message.</p>
+  </section>
+
+  <nav class="ug-nav">
+    <a href="../schedules/">← Schedules</a>
+    <a class="next" href="../">Skiff user guide →</a>
+  </nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Skiff · MIT license · © 2026 Solutions Cay LLC</span>
+    <a href="https://github.com/solutionscay/skiff">GitHub</a>
+    <a href="https://github.com/solutionscay/skiff/wiki">Wiki</a>
+    <a href="https://www.youtube.com/playlist?list=PLFZ-W0mLJPqY">YouTube</a>
+    <a href="https://github.com/solutionscay/skiff/issues">Issues</a>
+    <a href="../../../support/">Support</a>
+    <a href="../../../gallery/">Screenshots</a>
+    <a href="https://buy.stripe.com/6oU4gz5Ejb4hgsm9mRcZa04">Tip</a>
+  </div>
+</footer>
+</body>
+</html>

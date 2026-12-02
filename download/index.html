@@ -88,6 +88,14 @@
     </div>
   </div>
 
+  <section id="server">
+    <h2>On a server</h2>
+    <p class="lead">To run agents on a server, add it as a Host in Settings › Hosts. The app sets Skiff up there over SSH, with no admin rights: it gets the server bundle of its own version, checks its signature and installs it in your home folder. Servers can run Linux or macOS, on x86_64 or ARM64.</p>
+    <p class="lead">On a server with only a shell, run the release's install script there. Run it again to update.</p>
+    <pre class="term">curl -fsSL https://github.com/solutionscay/skiff/releases/latest/download/install.sh | sh</pre>
+    <p class="caption">The script downloads the signed <code>skiff-server-&lt;version&gt;-&lt;os&gt;-&lt;arch&gt;.tar.gz</code> bundle from the same release and checks it. Then add the server in Settings › Hosts. See <a href="https://github.com/solutionscay/skiff/wiki/Hosts">Hosts</a> on the wiki.</p>
+  </section>
+
   <p class="caption">The <code>skiff</code> command comes with the app and updates with it. The .deb and .rpm put it in <code>/usr/bin</code>. The AppImage copies it to <code>~/.local/bin</code> when it starts. On macOS, if the command is not on your PATH, select Help › Install skiff command….</p>
   <p class="caption">Release notes and older versions are on <a href="https://github.com/solutionscay/skiff/releases">GitHub Releases</a>. To build from source, see the <a href="https://github.com/solutionscay/skiff#development">README</a>.</p>
 </main>

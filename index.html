@@ -91,7 +91,7 @@
 
   <section id="what">
     <h2>What you get</h2>
-    <div class="grid">
+    <div class="grid two">
       <div class="cell">
         <h3>A terminal for your agents</h3>
         <p>Each pane is a real terminal. You code with Claude Code, Codex or Gemini in it, as you do today, and run your shell next to them. Skiff takes the place of your terminal app.</p>
@@ -101,8 +101,12 @@
         <p>Run one agent per task, across projects and worktrees, side by side. Each pane shows if its agent works, waits for you or is done. The agents keep running when you close the window.</p>
       </div>
       <div class="cell">
+        <h3>Agents on your servers</h3>
+        <p>Add a server as a Host in Settings › Hosts. Skiff sets itself up there over SSH. The server's projects and agents show in the side panel beside this computer's, and you work in them as you do here.</p>
+      </div>
+      <div class="cell">
         <h3>Agents that talk to each other</h3>
-        <p>Give Admiral one prompt. It splits the work, hands tasks to other agents and project Skippers, and collects their results in the Ledger. Any agent can do the same with the <code>skiff</code> command.</p>
+        <p>Give Admiral one prompt. It splits the work, hands tasks to other agents and project Skippers, and collects their results in the Ledger. Any agent can do the same with the <code>skiff</code> command. Mission control shows it all: Crew draws who handed what to whom, and the Recorder puts each session on a timeline.</p>
       </div>
     </div>
   </section>
@@ -128,7 +132,7 @@
     <div class="grid two">
       <div class="cell">
         <h3>Small package, small daemon</h3>
-        <p>The Linux <code>.deb</code> is 10.5 MB to download and 22 MB installed, as dpkg reports for v1.9.4. The macOS <code>.dmg</code> is 11.6 MB. With 19 sessions open, <code>skiffd</code> used 34 MB of memory, as ps reports on one Linux machine.</p>
+        <p>The Linux <code>.deb</code> is 12.2 MB to download and 26 MB installed, as dpkg reports for v2.3.0. The macOS <code>.dmg</code> is 13.0 MB. The daemon, <code>skiffd</code>, is a 3.1 MB binary. With 19 sessions open, it used 34 MB of memory, as ps reports on one Linux machine.</p>
       </div>
       <div class="cell">
         <h3>Inspectable and self-contained</h3>
@@ -147,13 +151,14 @@
 
   <section id="how">
     <h2>How it works</h2>
-    <p class="lead">Add a project, a Git repository, and start agent or shell sessions in its worktrees. Sessions sit side by side in named groups. Each one shows when it waits for you, works or is done. A daemon, <code>skiffd</code>, owns every terminal, so the agents keep running when you close the window.</p>
+    <p class="lead">Add a project, a Git repository or any folder, and start agent or shell sessions in it. A Git repository can have worktrees. Sessions sit side by side in named groups. Each one shows when it waits for you, works or is done. A daemon, <code>skiffd</code>, owns every terminal, so the agents keep running when you close the window.</p>
     <p class="lead">Admiral, the Skiff agent, sends tasks to sessions in your projects, or to the Skipper of a project or fleet. The Ledger records each task and its result.</p>
+    <p class="lead">Each computer that runs sessions is a Host. This computer is the first one, and you can add servers that you reach over SSH: each one runs its own <code>skiffd</code> and its own agents.</p>
   </section>
 
   <section id="guide">
     <h2>User guide</h2>
-    <p class="lead">The user guide covers setup, Admiral and the Skippers, projects and fleets, sessions and groups, diffs and files, images, the Ledger, workspaces, Settings and schedules.</p>
+    <p class="lead">The user guide covers setup, Admiral and the Skippers, projects and fleets, sessions and groups, diffs and files, Mission control, the Ledger, workspaces, Settings, schedules and Hosts.</p>
     <div class="get"><a class="btn main" href="guides/skiff-user-guide/">Read the user guide</a></div>
   </section>
 </main>

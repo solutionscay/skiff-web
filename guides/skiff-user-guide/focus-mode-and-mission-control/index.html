@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Focus mode, maximize and Mission control | Skiff user guide</title>
-<meta name="description" content="How to hide the chrome with focus mode, fill the window with one pane, and see the whole agent hierarchy as a graph in Mission control.">
+<meta name="description" content="How to hide the chrome with focus mode, fill the window with one pane, and see every agent in Mission control: the hierarchy in Crew, a timeline in the Recorder.">
 <meta property="og:title" content="Focus mode, maximize and Mission control">
-<meta property="og:description" content="How to hide the chrome with focus mode, fill the window with one pane, and see the whole agent hierarchy as a graph in Mission control.">
+<meta property="og:description" content="How to hide the chrome with focus mode, fill the window with one pane, and see every agent in Mission control: the hierarchy in Crew, a timeline in the Recorder.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Skiff">
 <meta property="og:url" content="https://skiff.solutionscay.com/guides/skiff-user-guide/focus-mode-and-mission-control/">
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="../../../guides/skiff-user-guide/guide.css?v=bf780e4e">
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="WBND0Nn9GdlmCPxIRT8H3Q" async></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"Focus mode, maximize and Mission control","description":"How to hide the chrome with focus mode, fill the window with one pane, and see every session's screen in Mission control.","datePublished":"2026-10-29","dateModified":"2026-10-29","author":{"@type":"Organization","name":"Solutions Cay LLC","url":"https://solutionscay.com/"},"mainEntityOfPage":"https://skiff.solutionscay.com/guides/skiff-user-guide/focus-mode-and-mission-control/"}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Focus mode, maximize and Mission control","description":"How to hide the chrome with focus mode, fill the window with one pane, and see every agent in Mission control: the hierarchy in Crew, a timeline in the Recorder.","datePublished":"2026-10-29","dateModified":"2026-12-01","author":{"@type":"Organization","name":"Solutions Cay LLC","url":"https://solutionscay.com/"},"mainEntityOfPage":"https://skiff.solutionscay.com/guides/skiff-user-guide/focus-mode-and-mission-control/"}
 </script>
 </head>
 <body>
@@ -57,8 +57,8 @@
 <main class="wrap ug">
   <div class="page-head">
     <h1>Focus mode, maximize and Mission control</h1>
-    <p>Three views for different moments. Focus mode hides everything but the panes. Maximize fills the window with one pane. Mission control draws the whole agent hierarchy as a graph.</p>
-    <div class="ver">Chapter 5 of 10 · <a href="../">Skiff user guide</a></div>
+    <p>Three views for different moments. Focus mode hides everything but the panes. Maximize fills the window with one pane. Mission control shows every agent on every Host, as a graph in Crew and on a timeline in the Recorder.</p>
+    <div class="ver">Chapter 5 of 11 · <a href="../">Skiff user guide</a></div>
   </div>
 
   <section>
@@ -93,25 +93,49 @@
 
   <section>
     <h2>Mission control</h2>
-    <p class="lead">Mission control is a canvas over the whole window with the agent hierarchy as a graph: Admiral at the top left, the fleet and project Skippers under it, each project a cluster of session cards, and lines between them for the hand-offs and tasks in the ledger. It shows who works, who waits and who gave what to whom, and takes you to one of them. It is read-only: keys do not go to the sessions.</p>
+    <p class="lead">Mission control covers the whole window and shows the agents of every connected Host. It has two views. <span class="path">Crew</span> draws the agent hierarchy as a graph: Admiral at the top left, the fleet and project Skippers under it, each project a cluster of session cards, and lines between them for the hand-offs and tasks in the ledger. The <span class="path">Recorder</span> puts the same sessions on a time axis, one lane each. Mission control is read-only: keys do not go to the sessions.</p>
     <ol class="steps">
-      <li>Press <kbd>Ctrl+Shift+A</kbd>, or click <span class="path">View › Mission control</span>. The graph opens fitted to the window, then closer on the session you came from.</li>
+      <li>Press <kbd>Ctrl+Shift+A</kbd>, or click <span class="path">View › Mission control</span>. It opens on the last view you picked. Click <span class="path">Crew</span> or <span class="path">Recorder</span> at the right of the search, or press <kbd>Ctrl+Shift+E</kbd>, to switch the view. Crew opens fitted to the window, then closer on the session you came from.</li>
       <li>A card is one session: the state mark, the agent, the title, and its ledger task with the task's uid. The time in its head says how long the session has been in its state. Admiral and each Skipper show as a small terminal window instead, with its face on the left. The column at the right has three lines: the state, the current task and the counts. A Skipper counts its open tasks and the panes of those tasks that wait.</li>
       <li>When a session waits, the state line says why: <span class="path">bell</span> when the program rang the bell, <span class="path">approval</span> when a prompt asks for an answer, <span class="path">action</span> when the title asks for action, and <span class="path">blocked</span> when the program reports that it is blocked.</li>
-      <li>A line from Admiral to a Skipper is a hand-off. A line from a Skipper to a pane is a task. Lines are solid, with right angles. A line takes the child's state color: blue while it works, amber while it waits, grey otherwise.</li>
+      <li>A line from Admiral to a Skipper is a hand-off. A line from a Skipper to a pane is a task. Lines have right angles. A line takes the child's state color: blue while it works, amber while it waits, grey otherwise. It is solid while work runs on the child's side, and dotted while the parent waits on the child. When a result arrives, a dot runs along the line to the parent.</li>
       <li>The layout is fixed. Admiral sits at the top left, with a line down the left side. Each fleet, and each project in no fleet, is a tidy tree in a grid cell: its Skipper's window on top, its projects and cards under it, in the order of the side panel. Other comes last. A card or a cluster does not move when you drag it.</li>
-      <li>Click <span class="path">Running</span> or <span class="path">All</span> at the right of the search cell, or press <kbd>Ctrl+Shift+E</kbd>. Running dims every card that does not work or wait, and folds a project with nothing running to one card. Skiff remembers the choice.</li>
+      <li>Only done sessions dim. With more than one Host connected, each Host is a frame with its name and the count of its sessions that wait.</li>
       <li>Drag empty space or use the wheel to pan, <kbd>Ctrl+wheel</kbd> to zoom, <kbd>Home</kbd> to fit. <kbd>Ctrl+Shift+M</kbd> opens the board menu: <span class="path">Fit</span>.</li>
       <li>The panel under the canvas shows the lit card: the last lines of its screen, its task, owner, state and result. <kbd>Ctrl+Alt+Shift+L</kbd> folds it to a rail.</li>
-      <li>Use the arrows to light a card: <kbd>Up</kbd> the parent, <kbd>Down</kbd> the first child, <kbd>Left</kbd> and <kbd>Right</kbd> the cards beside it. <kbd>Ctrl+Shift+J</kbd> lights the next waiting card. Press <kbd>Enter</kbd>, or click a card, to go to that session. <kbd>Ctrl+Shift+Enter</kbd> goes to it maximized, and again comes back to the board.</li>
-      <li>Press <kbd>Ctrl+Shift+P</kbd> to search the cards by project, agent, title, task or state. Press <kbd>Ctrl+Shift+A</kbd> or <kbd>Esc</kbd> to close. With text in the search, the first <kbd>Esc</kbd> clears it.</li>
+      <li>Use the arrows to light the nearest card that way, in any cluster. <kbd>Ctrl+Shift+1</kbd> to <kbd>9</kbd> go to a Skipper by the number in its header. <kbd>Ctrl+Shift+J</kbd> lights the next waiting card. Press <kbd>Enter</kbd>, or click a card, to go to that session. <kbd>Ctrl+Shift+Enter</kbd> goes to it maximized, and again comes back to the board.</li>
+      <li>Type to search the cards by project, agent, title, task or state: a key that types a character goes into the search, and the cards that do not match dim. <kbd>Ctrl+Shift+P</kbd> opens the search too. Press <kbd>Ctrl+Shift+A</kbd> or <kbd>Esc</kbd> to close. With text in the search, the first <kbd>Esc</kbd> clears it.</li>
     </ol>
     <figure class="ug-fig">
       <a class="shot" href="../../../shots/v1.9.4-mission-control-board.webp"><img src="../../../shots/v1.9.4-mission-control-board.webp" width="1600" height="900" loading="lazy" alt="Mission control in the All view, with made-up projects. Admiral's window is at the top left, with a line down the left side. The Harbor and Driftwood fleets and the tidepool-web, lighthouse-docs and quill-notes projects are trees in a grid. Each has its Skipper's window with its face on top, and cards for its sessions under it. Lines run from Admiral to the Skippers and from each Skipper to its cards. Most cards are amber with a bell: they wait for approval. A few lines and cards are blue: they work."></a>
-      <figcaption>Mission control, All. Amber cards wait for the person.</figcaption>
+      <figcaption>Crew in v1.9.4, which still had the All and Running filters. Amber cards wait for the person.</figcaption>
     </figure>
     <p class="ug-note">A waiting card out of view shows as an amber square at the edge of the canvas. Click it to bring the card into view. The <a href="https://github.com/solutionscay/skiff/wiki/Mission-control">wiki page</a> lists every key and mouse action.</p>
     <p class="ug-note">A new skiffd records why a session waits. After an update to 1.9.4, the top bar can show <span class="path">Update needs a restart</span>. Click it and pick <span class="path">Restart skiffd…</span>. The sessions stop, and each pane comes back as a shell in its folder. Until the restart, the state line shows no cause.</p>
+  </section>
+
+  <section>
+    <h2>The Recorder</h2>
+    <p class="lead">The Recorder shows what each session did and when: how long it worked, how long it waited for you, and which tasks it had. It opens at now and follows it. The first time, the window is about the last hour.</p>
+    <ol class="steps">
+      <li>The lanes follow the tree, one block per Host: Admiral first, then the fleet and project Skippers, then each agent session under its project. A lane that waits now fills its name with amber.</li>
+      <li>A full blue bar means the session works. A full amber bar means it waits for you, with its kind when there is room, such as <em>permission: Bash</em> or <em>question</em>. A flat thin line means it is idle, and a dashed line that the agent exited and its shell runs.</li>
+      <li>A bracket under a bar is a task, from its send to its end. A bracket on a Skipper's lane is a hand-off. A send tick is a thin line from the sender's lane to the lane that got the work. After a bracket come the task's title and words such as <em>asks approval</em>, <em>failed</em>, <em>reported</em> or <em>sent ×2</em>, a commit chip and a result chip. Click the result chip to open the result.</li>
+      <li>The foot shows the window's range and length, and the navigator. Drag its box to move the window, drag an edge to widen or narrow it, or click the strip to center the window there. A faint hatch marks time the Recorder has not read yet.</li>
+      <li>Type to search the lanes by name, agent or session id. The lanes that do not match dim.</li>
+    </ol>
+    <h3>Keys in the Recorder</h3>
+    <table class="ug-keys">
+      <tr><td><kbd>Up</kbd> / <kbd>Down</kbd></td><td>Light the lane above or below. After each lane come its task brackets in the window.</td></tr>
+      <tr><td><kbd>Left</kbd> / <kbd>Right</kbd></td><td>Move the window back or forward by a tenth of its length.</td></tr>
+      <tr><td><kbd>Page Up</kbd> / <kbd>Page Down</kbd></td><td>Move the window back or forward by its length.</td></tr>
+      <tr><td><kbd>=</kbd> / <kbd>-</kbd></td><td>Zoom the window in or out. <kbd>Ctrl+wheel</kbd> zooms at the pointer.</td></tr>
+      <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>Go to the start of the session log, or back to now.</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>On a lane, go to its session while it runs. On a task, do what a click on its Ledger row does.</td></tr>
+      <tr><td><kbd>Ctrl+Shift+J</kbd></td><td>Light the next lane that waits now, the oldest wait first.</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Clear the search. Without a search, close Mission control.</td></tr>
+    </table>
+    <p class="ug-note">The Recorder reads each Host's session log, which <span class="path">skiffd</span> keeps for 30 days by default. <span class="path">Settings › Disk use</span> shows its size. The <a href="https://github.com/solutionscay/skiff/wiki/Mission-control#recorder">wiki page</a> lists every mark, key and mouse action.</p>
   </section>
 
   <nav class="ug-nav">
