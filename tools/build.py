@@ -94,8 +94,8 @@ PAGES = [
                  {"@type": "ListItem", "position": i + 1, "url": SITE + "guides/" + slug + "/"} for i, slug in enumerate(
                      ["skiff-user-guide", "run-coding-agents-in-parallel", "keep-agent-sessions-running", "git-worktrees-for-coding-agents"])]}}),
     dict(path="guides/skiff-user-guide/", title="Skiff user guide | Skiff", og_title="Skiff user guide", css="guides/skiff-user-guide/guide.css",
-         desc="How to set up Skiff and run coding agents in it: Admiral and the Skippers, projects and fleets, sessions and groups, diffs and files, Mission control, the Ledger, workspaces, Settings, schedules and Hosts. Every step is a click or a key.",
-         ld={"@context": "https://schema.org", "@type": "CollectionPage", "name": "Skiff user guide", "url": SITE + "guides/skiff-user-guide/",
+         desc="How to set up Skiff and run coding agents in it: Admiral and the Skippers, projects and fleets, sessions and groups, diffs and files, Mission control, the Ledger, workspaces, Settings, schedules and Hosts. Includes Linux and macOS shortcuts.",
+         ld={"@context": "https://schema.org", "@type": "CollectionPage", "name": "Skiff user guide", "url": SITE + "guides/skiff-user-guide/", "dateModified": "2026-12-24",
              "publisher": PUBLISHER, "mainEntity": {"@type": "ItemList", "itemListElement": [
                  {"@type": "ListItem", "position": i + 1, "url": SITE + "guides/skiff-user-guide/" + slug + "/"} for i, slug in enumerate(
                      ["set-up-admiral", "projects-and-fleets", "sessions-and-groups", "side-panel-diffs-and-files", "focus-mode-and-mission-control", "drop-images", "ledger", "workspaces", "settings", "schedules", "hosts"])]}}),
