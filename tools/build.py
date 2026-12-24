@@ -45,11 +45,19 @@ def webpage(path, name, description, kind="WebPage"):
 
 # path: the folder under the site root ("" is the home page).
 # og_title and og_desc default to title and desc.
+# The home page has its own look: its own bar and footer (frame=False), its own
+# styles and scripts in place of site.css (each stamped ?v=<hash>), and fonts
+# served from the site in place of Google Fonts (fonts=False).
+HOME = "assets/home/"
 PAGES = [
     dict(path="", title="Skiff: the multi-agent coding terminal for Claude Code, Codex and more",
          desc="Run Claude Code, Codex, Gemini CLI and more in parallel on Linux and macOS. Admiral hands tasks to your agents and project Skippers and collects the results.",
          og_desc="A terminal for coding agents on Linux and macOS. Run Claude Code, Codex, Gemini CLI and more in parallel across projects and Git worktrees. Your agents send each other tasks: Admiral hands work to agents and project Skippers and collects the results.",
-         ld=APP),
+         ld=APP, frame=False, fonts=False, styles=[HOME + "home.css"],
+         scripts=[(HOME + "look.js", ""), (HOME + "crew.js", " defer"), (HOME + "panes.js", " defer")],
+         head_more='<meta name="theme-color" content="#99bbfb" media="(prefers-color-scheme: light)">\n'
+                   '<meta name="theme-color" content="#0465b4" media="(prefers-color-scheme: dark)">\n'
+                   f'<link rel="preload" href="{HOME}fonts/inter-latin-vf.woff2" as="font" type="font/woff2" crossorigin>\n'),
     dict(path="download/", title="Download Skiff", desc="Download Skiff for Linux x86_64 (.deb, .rpm, AppImage) and macOS on Apple Silicon (.dmg). Free and open source under the MIT license.",
          og_desc="Skiff for Linux x86_64 (.deb, .rpm, AppImage) and macOS on Apple Silicon (.dmg).", ld=APP),
     dict(path="gallery/", title="Skiff screenshots and videos",
@@ -170,6 +178,15 @@ def head(p, up, css):
     extra = ""
     if p.get("css"):
         extra = f'<link rel="stylesheet" href="{up}{p["css"]}?v={filehash(p["css"])}">\n'
+    fonts = """<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
+""" if p.get("fonts", True) else ""
+    if p.get("styles"):
+        styles = "".join(f'<link rel="stylesheet" href="{up}{s}?v={filehash(s)}">\n' for s in p["styles"])
+    else:
+        styles = f'<link rel="stylesheet" href="{up}site.css?v={css}">\n'
+    scripts = "".join(f'<script src="{up}{s}?v={filehash(s)}"{attrs}></script>\n' for s, attrs in p.get("scripts", []))
     ld = ""
     if p.get("ld"):
         ld = '<script type="application/ld+json">\n' + json.dumps(p["ld"], separators=(",", ":"), ensure_ascii=False) + "\n</script>\n"
@@ -192,11 +209,7 @@ def head(p, up, css):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="{up}favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{up}site.css?v={css}">
-{extra}<script src="https://analytics.ahrefs.com/analytics.js" data-key="{ANALYTICS}" async></script>
+{p.get("head_more", "")}{fonts}{styles}{extra}{scripts}<script src="https://analytics.ahrefs.com/analytics.js" data-key="{ANALYTICS}" async></script>
 {ld}</head>
 """
 
@@ -241,6 +254,8 @@ def render(p, old, css):
     if "<body>" not in old:
         old = f"<body>\n\n{bar(up)}\n\n{old.strip()}\n\n{footer(up)}\n</body>\n</html>\n"
     body = old[old.index("<body>"):]
+    if not p.get("frame", True):
+        return head(p, up, css) + body
     body = re.sub(r'<header class="bar">.*?</header>', lambda m: bar(up), body, count=1, flags=re.S)
     body = re.sub(r"<footer>.*?</footer>", lambda m: footer(up), body, count=1, flags=re.S)
     return head(p, up, css) + body
