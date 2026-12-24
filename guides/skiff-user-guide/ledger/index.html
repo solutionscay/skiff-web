@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="../../../guides/skiff-user-guide/guide.css?v=bf780e4e">
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="WBND0Nn9GdlmCPxIRT8H3Q" async></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"The Ledger and result files","description":"How to follow the tasks Admiral and the Skippers run in the Ledger panel, and open the result files they write.","datePublished":"2026-10-29","dateModified":"2026-12-01","author":{"@type":"Organization","name":"Solutions Cay LLC","url":"https://solutionscay.com/"},"mainEntityOfPage":"https://skiff.solutionscay.com/guides/skiff-user-guide/ledger/"}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"The Ledger and result files","description":"How to follow the tasks Admiral and the Skippers run in the Ledger panel, and open the result files they write.","datePublished":"2026-10-29","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Solutions Cay LLC","url":"https://solutionscay.com/"},"mainEntityOfPage":"https://skiff.solutionscay.com/guides/skiff-user-guide/ledger/"}
 </script>
 </head>
 <body>
@@ -57,8 +57,8 @@
 <main class="wrap ug">
   <div class="page-head">
     <h1>The Ledger and result files</h1>
-    <p>The ledger is Admiral's record of tasks: which session got each one, what state it is in, and where its result went. The Ledger panel shows it beside Admiral's pane. Each finished task has a result file you can open.</p>
-    <div class="ver">Chapter 7 of 11 · <a href="../">Skiff user guide</a></div>
+    <p>The ledger is Admiral's record of tasks: which session got each one, what state it is in, and where its result went. The Ledger panel shows it beside Admiral's pane. You can open a task’s result file from the panel when the file exists.</p>
+    <div class="ver">Chapter 7 of 11 · Updated 2026-12-24 · <a href="../">Skiff user guide</a></div>
   </div>
 
   <section>
@@ -90,7 +90,7 @@
     <h2>Result files</h2>
     <p class="lead">When Admiral sends a task, it gives the session a path for its result. The session writes its report there when it is done. Those files are what Admiral reads back to you, and what you open from the Ledger.</p>
     <ol class="steps">
-      <li>Click a done row, or its <span class="path">Open result</span> icon. The file opens as <span class="path">Settings › Open with › Markdown</span> says. With an empty row, the system's default app opens it.</li>
+      <li>Click a done row or the <span class="path">Open result</span> icon. On this computer, Skiff uses <span class="path">Settings › Open with</span> for the result’s file type. If no command is set, the system opens the file in its default app. For a remote Host, Skiff shows a preview in the window.</li>
       <li>A plan's row opens the plan file in the plan's folder. A task in a plan opens its own result in that folder.</li>
       <li>The files live in the <span class="path">results</span> folder of the Skiff agent's folder. A project Skipper's results are under <span class="path">projects</span> and the project's name. A fleet Skipper's are under <span class="path">fleets</span>. Right-click the Admiral row and click <span class="path">Show in file manager</span> to get there.</li>
       <li><span class="path">Settings › Disk use</span> shows the Skiff agent's folder as a tree, with the state of each file. <span class="path">Flush…</span> on a row removes what is stale there. Open and working work stays. See <a href="../settings/">chapter 9</a>.</li>

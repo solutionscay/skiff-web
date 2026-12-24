@@ -124,7 +124,7 @@ h3 + p { margin-top: 8px; }
 /* The crew: the name, the drawing with nothing beside it, then the three texts in the order of its levels.
    The drawing is as wide as the window lets the whole of it show, with the name, under the bar. */
 #crew { padding-top: clamp(28px, 3.4vw, 60px); }
-#crew h2 { font-size: clamp(40px, 4.4vw, 68px); letter-spacing: -.045em; text-align: center; }
+#crew > h2 { font-size: clamp(40px, 4.4vw, 68px); letter-spacing: -.045em; text-align: center; }
 .art { width: min(100%, clamp(820px, (100vh - 194px) * 1.2138, 1180px)); width: min(100%, clamp(820px, (100svh - 194px) * 1.2138, 1180px)); margin: clamp(30px, 3vw, 48px) auto 0; }
 .tell { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: clamp(36px, 5vw, 84px); margin-top: clamp(56px, 6vw, 88px); }
 .told h3 { font-size: clamp(22px, 1.8vw, 28px); line-height: 1.2; letter-spacing: -.028em; font-weight: 660; text-wrap: balance; }
@@ -176,7 +176,8 @@ h3 + p { margin-top: 8px; }
 .live.rest .cursor { animation-play-state: paused; }
 @keyframes cursor { 0% { opacity: 1; } 50% { opacity: 0; } }
 .crew-intro { margin: 10px auto 0; text-align: center; }
-.back .lead { margin-inline: auto; }
+.back h2, .back .lead { margin-inline: auto; }
+.back .lead { margin-top: 10px; }
 .back { margin: clamp(48px, 5vw, 72px) auto 0; max-width: none; text-align: center; text-wrap: balance; }
 
 /* The faces blink, each in its own time, as in the app. */
@@ -197,7 +198,7 @@ footer a { text-decoration: none; padding-block: 4px; }
 .dark { --g: var(--dark); --i: #fff; --s: #b6c3d6; }
 .bone { --g: var(--bone); --i: #0e1b2e; --s: #45536a; }
 .finale { --g: var(--end); --i: #fff; --s: #c3cedd; }
-.part h2 { max-width: 13em; font-size: clamp(40px, 6vw, max(86px, 4.7vw)); line-height: 1; letter-spacing: -.052em; }
+.back h2, .part h2 { max-width: 13em; font-size: clamp(40px, 6vw, max(86px, 4.7vw)); line-height: 1; letter-spacing: -.052em; }
 .part p { max-width: 34em; color: var(--s); font-size: clamp(18px, 1.45vw, 24px); line-height: 1.5; }
 .part h2 + p { margin-top: 24px; }
 
@@ -358,7 +359,7 @@ footer a { text-decoration: none; padding-block: 4px; }
   .get .btn.main small { font-size: 12.5px; }
   .get .btn:not(.main) { background: var(--page); }
   .strip { height: 40px; }
-  #crew h2 { font-size: 38px; }
+  #crew > h2 { font-size: 38px; }
   .tell { grid-template-columns: 1fr; row-gap: 34px; margin-top: 52px; }
   .told h3 { font-size: 24px; }
   .back { text-align: left; }

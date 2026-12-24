@@ -95,7 +95,7 @@
       </div>
       <div class="cell">
         <h3>Agents that start agents</h3>
-        <p>The <code>skiff</code> command lets an agent start more sessions, type into them and wait for them to finish.</p>
+        <p>The <code>skiff</code> command lets an agent start more sessions, type into them and wait for a turn to end.</p>
       </div>
     </div>
   </section>
@@ -125,9 +125,9 @@
       <pre class="term">skiff new --agent codex --name codex-review --group .
 skiff wait codex-review --for idle
 skiff send codex-review "Review the uncommitted changes" --enter
-skiff wait codex-review --for idle
+skiff wait codex-review --for turn
 skiff peek codex-review</pre>
-      <p class="note">In a Skiff pane, a wait stops after 45 seconds. On a timeout, the agent reads the screen and waits again. The full list is on the <a href="https://github.com/solutionscay/skiff/wiki/CLI">CLI page</a>.</p>
+      <p class="note">The first wait lets the new agent start. The second waits for its turn to end. In a Skiff pane, the default timeout is 45 seconds. On a timeout, read the screen and wait again if the agent is still working. The full list is on the <a href="https://github.com/solutionscay/skiff/wiki/CLI">CLI page</a>.</p>
     </details>
   </section>
 
@@ -139,7 +139,7 @@ skiff peek codex-review</pre>
       <dt>Does it work with my ChatGPT plan?</dt>
       <dd>Yes. Skiff starts the same <code>codex</code> command you run in a terminal, so it uses whatever login that command already has.</dd>
       <dt>Can I run Claude Code at the same time?</dt>
-      <dd>Yes. Skiff also comes with Claude Code, <a href="../gemini-cli/">Gemini</a>, <a href="../grok-cli/">Grok</a>, <a href="../opencode/">OpenCode</a>, Hermes and Kimi, and you can add any other command. See <a href="../claude-code/">Claude Code in Skiff</a>.</dd>
+      <dd>Yes. Skiff has launch entries for Claude Code, <a href="../gemini-cli/">Gemini</a>, <a href="../grok-cli/">Grok</a>, <a href="../opencode/">OpenCode</a>, Hermes, Kimi and Pi. Install the agents you want to run. You can also add your own command. See <a href="../claude-code/">Claude Code in Skiff</a>.</dd>
       <dt>What does it cost?</dt>
       <dd>Nothing. Skiff is open source under the MIT license.</dd>
     </dl>

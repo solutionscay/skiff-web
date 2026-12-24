@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Run coding agents side by side | Skiff</title>
+<title>Skiff: the multi-agent coding terminal for Claude Code, Codex and more</title>
 <meta name="description" content="Run Claude Code, Codex and other agents in one window on Linux or macOS. See which session needs you and send work across projects with Admiral.">
-<meta property="og:title" content="Run coding agents side by side | Skiff">
+<meta property="og:title" content="Skiff: the multi-agent coding terminal for Claude Code, Codex and more">
 <meta property="og:description" content="Run Claude Code, Codex and other agents in one window on Linux or macOS. See which session needs you and send work across projects with Admiral.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skiff">
@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#99bbfb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0465b4" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/home/fonts/inter-latin-vf.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/home/home.css?v=9b784011">
+<link rel="stylesheet" href="assets/home/home.css?v=cb6ed23d">
 <script src="assets/home/look.js?v=2a83e31e"></script>
 <script src="assets/home/crew.js?v=074ee892" defer></script>
 <script src="assets/home/panes.js?v=56825c96" defer></script>
@@ -143,8 +143,8 @@
         <p>Each agent works in its own terminal and writes a report. Open the report from the Ledger, the record of tasks.</p>
       </div>
     </div>
-    <div class="told back">
-      <h3>Mission control</h3>
+    <div class="back">
+      <h2>See the whole crew at once</h2>
       <p class="lead">See which project needs your attention. The Crew view shows Admiral and the Skippers, with each agent under its Skipper.</p>
     </div>
     <figure class="shot"><picture><img src="assets/home/shots/crew-1440.webp" srcset="assets/home/shots/crew-1440.webp 1440w, assets/home/shots/crew-2880.webp 2880w" sizes="(max-width: 760px) calc(100vw - 40px), min(calc(100vw - 80px), max(1200px, 65.6vw))" width="2880" height="1800" loading="lazy" decoding="async" alt="Crew view with agents grouped under their Skippers and a waiting agent marked for attention."></picture></figure>
@@ -153,7 +153,7 @@
   <!-- The parts: each has its own ground and its own scale. Only terminals, type, flat color and the painting. -->
   <section id="what" class="part sand">
     <div class="wrap">
-      <h2>Find a session by project</h2>
+      <h2>Keep your agents. Lose the tabs.</h2>
       <p>Skiff groups terminals by project and Git worktree in the sidebar. Open a session from the tree, or put an agent and a shell side by side.</p>
       <figure class="shot"><picture><source media="(max-width: 760px)" srcset="assets/home/shots/two-panes-phone-960.webp 960w, assets/home/shots/two-panes-phone-1920.webp 1920w" sizes="calc(100vw - 40px)" width="1920" height="2272"><img src="assets/home/shots/two-panes-1440.webp" srcset="assets/home/shots/two-panes-1440.webp 1440w, assets/home/shots/two-panes-2880.webp 2880w" sizes="(max-width: 760px) calc(100vw - 40px), min(calc(100vw - 80px), max(1200px, 65.6vw))" width="2880" height="1800" loading="lazy" decoding="async" alt="Project tree beside an agent terminal in the selected worktree."></picture></figure>
     </div>
@@ -161,7 +161,7 @@
 
   <section id="parallel" class="part green">
     <div class="wrap">
-      <h2>See who needs an answer</h2>
+      <h2>The one in amber is waiting for you</h2>
       <p>Skiff marks the waiting session in the tree. If you are working in another pane, a desktop notification tells you which agent needs you.</p>
     </div>
     <div class="wrap"><figure class="shot"><picture><source media="(max-width: 760px)" srcset="assets/home/shots/amber-phone-960.webp 960w, assets/home/shots/amber-phone-1920.webp 1920w" sizes="calc(100vw - 40px)" width="1920" height="2272"><img src="assets/home/shots/amber-1440.webp" srcset="assets/home/shots/amber-1440.webp 1440w, assets/home/shots/amber-2880.webp 2880w" sizes="(max-width: 760px) calc(100vw - 40px), min(calc(100vw - 80px), max(1200px, 65.6vw))" width="2880" height="1800" loading="lazy" decoding="async" alt="A waiting session in the tree and the approval prompt in its terminal."></picture></figure></div>
@@ -244,9 +244,9 @@
       </dl>
       <p class="how">These numbers are <code>skiffd</code> alone, without the window. Resident memory (Rss), measured on 2026-12-23 with Skiff 2.3.26 on Linux x86_64.</p>
       <div class="details">
-        <div><h3>You can inspect the source</h3><p>The app, daemon and command-line tools share the MIT license. Skiff itself connects only to GitHub, for its updates, and to the remote computers you add. For your plan usage it runs your agents' own commands.</p></div>
+        <div><h3>You can inspect the source</h3><p>The app, daemon and command-line tools share the MIT license. Skiff itself connects only to GitHub, for its updates, and to the remote computers you add. For your plan usage it runs your agents’ own commands.</p></div>
         <div><h3>Keep your agent settings</h3><p>Skiff starts the agent command you use. It adds no hooks or plugins to your agent configuration.</p></div>
-        <div><h3>Use your own editor</h3><p>Open a changed file in your editor or read its diff in Skiff's Peek panel. You can choose the tools for both in Settings.</p></div>
+        <div><h3>Use your own editor</h3><p>Open a changed file in your editor or read its diff in Skiff’s Peek panel. You can choose the tools for both in Settings.</p></div>
       </div>
       <figure class="shot"><picture><img src="assets/home/shots/diff-1440.webp" srcset="assets/home/shots/diff-1440.webp 1440w, assets/home/shots/diff-2880.webp 2880w" sizes="(max-width: 760px) calc(100vw - 40px), min(calc(100vw - 80px), max(1200px, 65.6vw))" width="2880" height="1800" loading="lazy" decoding="async" alt="A changed file selected in the project tree, with its diff open in the Peek panel."></picture></figure>
     </div>

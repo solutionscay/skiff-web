@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="../../site.css?v=00f392c7">
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="WBND0Nn9GdlmCPxIRT8H3Q" async></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"Git worktrees for coding agents: a practical guide","description":"How to use git worktrees to run Claude Code, Codex and other coding agents in parallel without edits colliding: the commands, the pitfalls, and how to clean up.","datePublished":"2026-10-05","dateModified":"2026-10-26","author":{"@type":"Organization","name":"Solutions Cay LLC","url":"https://solutionscay.com/"},"mainEntityOfPage":"https://skiff.solutionscay.com/guides/git-worktrees-for-coding-agents/"}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Git worktrees for coding agents: a practical guide","description":"How to use git worktrees to run Claude Code, Codex and other coding agents in parallel without edits colliding: the commands, the pitfalls, and how to clean up.","datePublished":"2026-10-05","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Solutions Cay LLC","url":"https://solutionscay.com/"},"mainEntityOfPage":"https://skiff.solutionscay.com/guides/git-worktrees-for-coding-agents/"}
 </script>
 </head>
 <body>
@@ -57,7 +57,7 @@
   <div class="page-head">
     <h1>Git worktrees for coding agents.</h1>
     <p>Two agents in one checkout edit the same files and switch each other's branches. A git worktree gives each agent its own folder and its own branch, backed by the same repository. This guide covers the commands, the things that catch people out, and the cleanup.</p>
-    <div class="ver">Updated 2026-10-26 · <a href="../">All guides</a></div>
+    <div class="ver">Updated 2026-12-24 · <a href="../">All guides</a></div>
   </div>
 
   <section>
@@ -87,7 +87,7 @@ git worktree list
 # Start an agent in the new worktree
 cd ../myapp-worktrees/fix-login
 claude</pre>
-    <p class="lead" style="margin-top:24px">Start a second agent in a second worktree the same way. Each one only sees its own folder.</p>
+    <p class="lead" style="margin-top:24px">Start a second agent in a second worktree the same way. Each agent starts in its own working directory. A worktree does not restrict which files the agent can access.</p>
   </section>
 
   <section>
