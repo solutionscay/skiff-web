@@ -82,14 +82,14 @@
     <h2>Set Admiral</h2>
     <ol class="steps">
       <li>Open <span class="path">Settings › Skippers</span>.</li>
-      <li><span class="path">Folder</span> shows where Admiral works. The default is <span class="path">skiff-agent</span> in your home folder. To use another folder, click <span class="path">Change…</span>. Skiff shows what the change does before it does it.</li>
+      <li>To move the local agent folder, open <span class="path">Settings › Disk use</span> and click <span class="path">Move…</span> on the Folder row. Choose a parent folder and check the destination. Moving ends the Skipper sessions. Return to <span class="path">Settings › Skippers</span>.</li>
       <li><span class="path">Main</span> is Admiral's name. Leave it empty to keep Admiral, or type another name. The name shows on the row at the top of the side panel.</li>
       <li><span class="path">Agent</span> picks the agent Admiral runs, from the agents that are on in <span class="path">Settings › Agents</span>. The field beside it takes a model name. Leave it empty for the agent's default. A change applies at the next start.</li>
       <li><span class="path">Continue on restore</span> shows the line the agent gets after a restart of skiffd. Turn the switch on to continue the last conversation. Turn it off to start a new one.</li>
     </ol>
     <figure class="ug-fig">
       <a class="shot" href="../../../shots/guide-settings-skippers.webp"><img src="../../../shots/guide-settings-skippers.webp" width="1600" height="900" alt="Skiff Settings, Skippers. Rows: Folder with Copy path, Show in file manager and Change; Main with the placeholder Admiral; Project/Fleet with the placeholder Skipper; Agent set to claude with the model claude-opus-5-5; Continue on restore, on. Under it, the Project and fleet Skippers agent row reads Same as Admiral, and an Instructions table lists AGENTS.md and a SKIPPER.md for the platform fleet and the projects devbox, atlas and harbor, each with a status and an Edit button."></a>
-      <figcaption>Settings › Skippers: Admiral's folder, name, agent and model, the project and fleet Skippers' agent, and the instruction files.</figcaption>
+      <figcaption>An earlier Settings › Skippers page shows Admiral's folder, name, agent and model, the project and fleet Skippers' agent, and the instruction files.</figcaption>
     </figure>
   </section>
 
@@ -99,12 +99,12 @@
     <ol class="steps">
       <li>In <span class="path">Settings › Skippers</span>, <span class="path">Project/Fleet</span> is the word every project and fleet Skipper uses. The default is Skipper. A project session is named <span class="path">atlas Skipper</span>, a fleet session <span class="path">platform Skipper</span>.</li>
       <li>Under <span class="path">PROJECT AND FLEET SKIPPERS</span>, <span class="path">Agent</span> picks the agent and model they run. <span class="path">Same as Admiral</span> takes Admiral's.</li>
-      <li>Under <span class="path">AVATARS</span>, each project and fleet Skipper has a tile with its face. Click a tile to pick another face. Admiral wears the mascot's head and has no tile. <span class="path">Settings › Appearance</span> sets the Finish of every face: Flat, Gummy or Plush.</li>
+      <li>Click a project or fleet Skipper’s face or name in its row to choose its avatar. Admiral’s face is fixed. In <span class="path">Settings › Appearance</span>, the <span class="path">Avatar finish</span> row sets the finish of every Skipper face.</li>
       <li>Under <span class="path">INSTRUCTIONS</span>, each row is one file. <span class="path">AGENTS.md</span> is the base every Skipper reads. Each fleet and each open project has a <span class="path">SKIPPER.md</span> with its own section.</li>
       <li>Click <span class="path">Edit</span> to open a file in the app you set for text files. If the file does not exist yet, Skiff writes it from its template first.</li>
       <li>The <span class="path">STATUS</span> column reads <em>none</em>, <em>template</em> or <em>edited</em>. <em>template changed</em> means Skiff has a newer template than your edited copy. <span class="path">Reset…</span> writes the template again and keeps your file as a backup.</li>
     </ol>
-    <p class="ug-note">A setting change never starts or stops a Skipper. A running Skipper reads its files at its next start.</p>
+    <p class="ug-note">Changing these Skipper settings does not start or stop a session. A running Skipper reads its files at its next start.</p>
   </section>
 
   <section>

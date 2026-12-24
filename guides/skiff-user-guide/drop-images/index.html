@@ -25,7 +25,7 @@
 <script src="../../../assets/home/look.js?v=2a83e31e"></script>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="WBND0Nn9GdlmCPxIRT8H3Q" async></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"Drop images","description":"How to give an agent an image or a file in Skiff: drop or paste it on a pane, and find it again in the Files library.","datePublished":"2026-10-29","dateModified":"2026-12-01","author":{"@type":"Organization","name":"Solutions Cay LLC","url":"https://solutionscay.com/"},"mainEntityOfPage":"https://skiff.solutionscay.com/guides/skiff-user-guide/drop-images/"}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Drop images","description":"How to give an agent an image or a file in Skiff: drop or paste it on a pane, and find it again in the Files library.","datePublished":"2026-10-29","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Solutions Cay LLC","url":"https://solutionscay.com/"},"mainEntityOfPage":"https://skiff.solutionscay.com/guides/skiff-user-guide/drop-images/"}
 </script>
 </head>
 <body>
@@ -65,7 +65,7 @@
   <div class="page-head">
     <h1>Drop images</h1>
     <p>An agent can read an image or a file when it has its path. Drop it on a pane and Skiff types the path for you. Every file you drop or paste goes to one library, the Files library, on the Host of the pane, so any session can use it again.</p>
-    <div class="ver">Chapter 6 of 11 · <a href="../">Skiff user guide</a></div>
+    <div class="ver">Chapter 6 of 11 · Updated 2026-12-24 · <a href="../">Skiff user guide</a></div>
   </div>
 
   <section>
@@ -80,7 +80,7 @@
       <a class="shot" href="../../../shots/guide-drop.webp"><img src="../../../shots/guide-drop.webp" width="1600" height="900" alt="Two files dragged over the Rate limit middleware pane. The pane body has a blue frame and a label that reads Type 2 paths."></a>
       <figcaption>Files over a pane. The drop types their paths into the agent's prompt.</figcaption>
     </figure>
-    <p class="ug-note">Skiff knows an image by its first bytes, not by its name. A file over the size limit, 100 MB by default, is not copied: Skiff types its own path. Change the limit in <span class="path">Settings › Files › Size limit</span>. On a remote Host, the files go to that Host's library, and the pane shows the upload. When Skiff starts Claude Code, it gives it read access to the library folder.</p>
+    <p class="ug-note">Skiff knows an image by its first bytes, not by its name. On this computer, <span class="path">Settings › Files › Size limit</span> sets the largest file Skiff copies. The default is 100 MB. For a larger file, Skiff types the original path. A remote Host applies its own upload limit. The files go to that Host’s library, and the pane shows the upload. When Skiff starts Claude Code, it gives it read access to the library folder.</p>
   </section>
 
   <section>
@@ -96,7 +96,7 @@
       <a class="shot" href="../../../shots/guide-images-library.webp"><img src="../../../shots/guide-images-library.webp" width="1600" height="900" loading="lazy" alt="The Images library as it looked before v2, open under the header of the Rate limit middleware pane. A search field, then PINNED with two rows and RECENT with three. The first row, error-page-mock.png, shows the actions Insert, Unpin, Copy path and a delete button. Each row names the project and the session that last used the image."></a>
       <figcaption>The library in an earlier version, when it opened under a pane header. It is now a dialog from File › Files….</figcaption>
     </figure>
-    <p class="ug-note">The library is the <span class="path">cache</span> folder in the Skiff agent's folder. <span class="path">Settings › Files</span> shows it as a gallery, and <span class="path">Settings › Disk use</span> flushes it. See <a href="../settings/">chapter 9</a>.</p>
+    <p class="ug-note">The library is the <span class="path">cache</span> folder in the Skiff agent's folder. <span class="path">Settings › Files</span> shows it as a gallery. On this computer, use <span class="path">Flush…</span> in <span class="path">Settings › Disk use</span> to clear eligible files. A remote Host shows its file cache and available logs in the storage table. See <a href="../settings/">chapter 9</a>.</p>
   </section>
 
   <nav class="ug-nav">
