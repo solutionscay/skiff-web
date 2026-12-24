@@ -16,13 +16,6 @@
     new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; go(); }, { threshold: part || .15 }).observe(el);
     document.addEventListener("visibilitychange", go); still.addEventListener("change", go); go();
   }
-  // The band: a second copy of each row, which works in step with the first.
-  document.querySelectorAll(".track").forEach(function (row) {
-    var one = [].slice.call(row.children);
-    one.forEach(function (p, i) { p.dataset.key = i; });
-    one.forEach(function (p) { var q = row.appendChild(p.cloneNode(true)); q.setAttribute("aria-hidden", "true"); });
-    row.classList.add("twice");
-  });
   document.querySelectorAll("[data-live]").forEach(function (box) {
     var panes = [].slice.call(box.querySelectorAll(".pane")), timer = 0, t = 0;
     inView(box, function (on) {
@@ -30,7 +23,7 @@
       clearInterval(timer);
       if (on) timer = setInterval(function () {
         t++;
-        panes.forEach(function (p, i) { i = +(p.dataset.key || i); if (p.classList.contains("work") && (t + i * 2) % (3 + i % 3) === 0) step(p); });
+        panes.forEach(function (p, i) { if (p.classList.contains("work") && (t + i * 2) % (3 + i % 3) === 0) step(p); });
         // A pane with data-turns goes through its states, each for so many beats: "work 20,need 9,work 12,done 10".
         panes.forEach(function (p) {
           if (!p.dataset.turns) return;

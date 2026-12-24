@@ -227,23 +227,10 @@ footer a { text-decoration: none; padding-block: 4px; }
 @keyframes rock { 0% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) translateY(-2.4px); } }
 @keyframes flow { 0% { transform: none; } 33% { transform: translateX(-2px); } 66% { transform: translateX(-4px); } }
 
-/* One large terminal, with the shell next to it, down to the end of the part. */
-.sand { padding-bottom: clamp(72px, 7vw, 132px); }
-.large { display: grid; grid-template-columns: 1.75fr 1fr; gap: 16px; margin-top: clamp(48px, 5.4vw, 100px); }
-.large .pane { --z: clamp(1.2, 1.6, 1.6); }
-
-/* An endless band: two rows, one each way. panes.js puts a second copy behind each row, so the end meets the start. */
-.green { padding-bottom: clamp(72px, 7vw, 132px); }
-.wall { margin-top: clamp(48px, 5.4vw, 100px); }
-.track { display: flex; width: max-content; margin-top: 14px; }
-.track .pane { flex: none; width: max(250px, 22.4vw); margin-right: 14px; }
-@media (prefers-reduced-motion: no-preference) {
-  .track.twice { will-change: transform; animation: band 96s linear infinite; }
-  .track.twice + .track.twice { animation-direction: reverse; }
-  .still .track { animation-play-state: paused; }
-}
-.wall:hover .track { animation-play-state: paused; }
-@keyframes band { to { transform: translateX(-50%); } }
+/* Screenshots of the app: each whole window, with its clear corners. */
+.sand, .green { padding-bottom: clamp(72px, 7vw, 132px); }
+.shot { margin: clamp(48px, 5.4vw, 100px) 0 0; }
+.shot img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 40px rgb(0 0 0 / .28)); }
 
 /* Two, and what goes between them: a line and a dot, as in the crew picture. */
 .pair { display: grid; grid-template-columns: 1.3fr minmax(64px, .42fr) 1fr; }
@@ -378,12 +365,9 @@ footer a { text-decoration: none; padding-block: 4px; }
 }
 
 @media (max-width: 1180px) {
-  .large .pane { --z: 1.25; }
   .finale .wrap { grid-template-columns: 1fr auto; row-gap: 18px; } .finale h2 { grid-column: 1 / 3; }
 }
 @media (max-width: 760px) {
-  .large { grid-template-columns: 1fr; margin-right: -20px; } .large .pane { --z: 1.2; border-right: 0; } .large .pane + .pane { display: none; }
-  .track .pane { width: 236px; margin-right: 10px; } .track { margin-top: 10px; }
   .pair, .say { grid-template-columns: 1fr; row-gap: 20px; } .pair { row-gap: 0; } .pair .pane { --z: 1; } .pair .cmd { font-size: min(13px, 3vw); }
   .wire { justify-self: center; container-type: size; width: 0; height: 84px; border-top: 0; border-left: 3px dotted var(--crew-blue); } .wire i { left: -8px; top: 0; animation-name: wire-down !important; }
   .yellow ul { font-size: 12vw; }
