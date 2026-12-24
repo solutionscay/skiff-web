@@ -45,14 +45,18 @@ def webpage(path, name, description, kind="WebPage"):
 
 # path: the folder under the site root ("" is the home page).
 # og_title and og_desc default to title and desc.
-# The home page has its own look: its own bar and footer (frame=False), its own
-# styles and scripts in place of site.css (each stamped ?v=<hash>), and fonts
-# served from the site in place of Google Fonts (fonts=False).
+# The home page has its own bar and footer (frame=False), and its own styles and
+# scripts in place of site.css (each stamped ?v=<hash>). The other pages share
+# its look: site.css takes the fonts and the art from assets/home/, and the bar
+# has the same day and evening switch (look.js).
 HOME = "assets/home/"
+LOOK = HOME + "look.js"
+THEME = ('<meta name="theme-color" content="#fbfcfd" media="(prefers-color-scheme: light)">\n'
+         '<meta name="theme-color" content="#0c1422" media="(prefers-color-scheme: dark)">\n')
 PAGES = [
     dict(path="", title="Skiff: the multi-agent coding terminal for Claude Code, Codex and more",
          desc="Run Claude Code, Codex and other agents in one window on Linux or macOS. See which session needs you and send work across projects with Admiral.",
-         ld={**APP, "description": "Run coding agents side by side in one desktop window. Skiff groups their terminals by project and Git worktree."}, frame=False, fonts=False, styles=[HOME + "home.css"],
+         ld={**APP, "description": "Run coding agents side by side in one desktop window. Skiff groups their terminals by project and Git worktree."}, frame=False, styles=[HOME + "home.css"],
          scripts=[(HOME + "look.js", ""), (HOME + "crew.js", " defer"), (HOME + "panes.js", " defer")],
          head_more='<meta name="theme-color" content="#99bbfb" media="(prefers-color-scheme: light)">\n'
                    '<meta name="theme-color" content="#0465b4" media="(prefers-color-scheme: dark)">\n'
@@ -177,15 +181,12 @@ def head(p, up, css):
     extra = ""
     if p.get("css"):
         extra = f'<link rel="stylesheet" href="{up}{p["css"]}?v={filehash(p["css"])}">\n'
-    fonts = """<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
-""" if p.get("fonts", True) else ""
     if p.get("styles"):
-        styles = "".join(f'<link rel="stylesheet" href="{up}{s}?v={filehash(s)}">\n' for s in p["styles"])
+        styles = p.get("head_more", "") + "".join(f'<link rel="stylesheet" href="{up}{s}?v={filehash(s)}">\n' for s in p["styles"])
     else:
-        styles = f'<link rel="stylesheet" href="{up}site.css?v={css}">\n'
-    scripts = "".join(f'<script src="{up}{s}?v={filehash(s)}"{attrs}></script>\n' for s, attrs in p.get("scripts", []))
+        styles = (THEME + f'<link rel="preload" href="{up}{HOME}fonts/inter-latin-vf.woff2" as="font" type="font/woff2" crossorigin>\n'
+                  f'<link rel="stylesheet" href="{up}site.css?v={css}">\n')
+    scripts = "".join(f'<script src="{up}{s}?v={filehash(s)}"{attrs}></script>\n' for s, attrs in p.get("scripts", [(LOOK, "")]))
     ld = ""
     if p.get("ld"):
         ld = '<script type="application/ld+json">\n' + json.dumps(p["ld"], separators=(",", ":"), ensure_ascii=False) + "\n</script>\n"
@@ -201,37 +202,47 @@ def head(p, up, css):
 <meta property="og:type" content="{p.get("type", "website")}">
 <meta property="og:site_name" content="Skiff">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}social-preview.png?v=7">
+<meta property="og:image" content="{SITE}social-preview.png?v=8">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Skiff: the multi-agent coding terminal">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="{up}favicon.png">
-{p.get("head_more", "")}{fonts}{styles}{extra}{scripts}<script src="https://analytics.ahrefs.com/analytics.js" data-key="{ANALYTICS}" async></script>
+{styles}{extra}{scripts}<script src="https://analytics.ahrefs.com/analytics.js" data-key="{ANALYTICS}" async></script>
 {ld}</head>
 """
 
+# The same as in index.html. The skip link's target and look.js's marker are in it
+# too: look.js watches a ".get .main" on every page, and not every page has one.
 def bar(up):
-    links = f"""<a href="{up}download/">Download</a>
-      <a href="{up}guides/">Guides</a>
-      <a href="https://github.com/solutionscay/skiff/wiki">Wiki</a>
-      <a href="https://github.com/solutionscay/skiff">GitHub</a>
-      <a href="{up}support/">Support</a>
-      <a href="https://buy.stripe.com/6oU4gz5Ejb4hgsm9mRcZa04">Tip</a>"""
+    links = f"""<a href="{up}guides/">Guides</a>
+        <a href="{up}gallery/">Gallery</a>
+        <a href="https://github.com/solutionscay/skiff/wiki">Wiki</a>
+        <a href="https://github.com/solutionscay/skiff">GitHub</a>"""
     return f"""<header class="bar">
+  <a class="skip" href="#content">Skip to the content</a>
   <div class="wrap">
-    <a class="mark" href="{up or './'}"><img src="{up}skiff.png" alt="">Skiff</a>
-    <nav aria-label="Main">
-      {links}
+    <a class="word" href="{up or './'}" aria-label="Skiff home">SKIFF</a>
+    <nav class="wide" aria-label="Main">
+        {links}
     </nav>
-    <details class="menu">
-      <summary>Menu</summary>
-      <nav aria-label="Main">
-        {links.replace(chr(10), chr(10) + "  ")}
-      </nav>
-    </details>
+    <div class="end">
+      <button class="look" type="button" role="switch" aria-checked="false" aria-label="Evening look" title="Day or evening" hidden>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg>
+      </button>
+      <a class="btn main" href="{up}download/">Download</a>
+      <details class="menu">
+        <summary aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
+        <nav aria-label="Main">
+        {links}
+        </nav>
+      </details>
+    </div>
   </div>
+  <span class="get" hidden><i class="main"></i></span>
+  <span id="content" tabindex="-1"></span>
 </header>"""
 
 def footer(up):

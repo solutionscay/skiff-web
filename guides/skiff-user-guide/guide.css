@@ -1,26 +1,34 @@
-/* Styles for the Skiff user guide pages only. site.css stays as it is. */
-.ug .lead { margin-bottom: 20px; }
-.ug h3 { margin: 32px 0 12px; color: var(--text); font-size: 16px; font-weight: 600; }
-.ug h3:first-of-type { margin-top: 0; }
-.ug .steps { margin-bottom: 20px; }
-.ug .steps li { line-height: 1.55; }
-.ug kbd { padding: 1px 6px; border: 1px solid var(--rule-strong); background: var(--bg-panel); color: var(--text); font: 12px var(--mono); white-space: nowrap; }
-.ug .path { color: var(--text); font-weight: 500; }
-.ug-fig { margin: 24px 0 32px; max-width: 960px; }
-.ug-fig figcaption { margin-top: 10px; font-size: 13px; color: var(--text-dim); text-wrap: pretty; }
-.ug-note { max-width: 640px; margin: 0 0 24px; padding: 10px 14px; border-left: 3px solid var(--rule-strong); background: var(--bg-panel); color: var(--text-3); font-size: 14px; }
-.ug-keys { width: 100%; max-width: 640px; border-collapse: collapse; border: 1px solid var(--rule); background: var(--bg-panel); font-size: 14px; }
-.ug-keys td { padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-.ug-keys td:first-child { width: 36%; white-space: nowrap; }
-.ug-toc { max-width: 640px; margin: 0; padding-left: 1.4em; font-size: 16px; }
-.ug-toc li { margin: 0 0 10px; padding-left: 4px; }
-.ug-toc li span { display: block; font-size: 14px; color: var(--text-3); }
-.ug-nav { max-width: 960px; margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
-.ug-nav a { color: var(--text-3); }
-.ug-nav a:hover { color: var(--text); }
-.ug-nav .next { text-align: right; }
-.ug-ph { max-width: 960px; margin: 24px 0 32px; padding: 32px 16px; border: 1px dashed var(--rule-strong); color: var(--text-dim); font: 13px var(--mono); text-align: center; }
+/* The Skiff user guide only: what its chapters have beyond site.css, in the same colors. */
+.ug h3 { margin: 36px 0 12px; }
+.ug h2 + h3 { margin-top: 0; }
+.ug .steps { margin-bottom: 24px; }
+.ug kbd { padding: 2px 7px; border-radius: 6px; background: var(--wash); box-shadow: inset 0 0 0 1px var(--line), inset 0 -2px 0 var(--line); color: var(--ink); font: 14px/1.5 var(--mono); white-space: nowrap; }
+.ug .path { color: var(--ink); font-weight: 560; }
+.ug-fig { max-width: 1600px; margin: 16px 0 44px; }
+.ug-note { max-width: var(--measure); margin: 4px 0 24px; padding: 16px 20px; border-radius: 10px; background: var(--wash); color: var(--soft); font-size: 17px; text-wrap: pretty; }
+.ug-note kbd { background: var(--page); }
+.ug-keys { width: 100%; max-width: var(--measure); margin: 4px 0 24px; border-collapse: collapse; color: var(--soft); font-size: 17px; }
+.ug-keys td { padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ug-keys tr:first-child td { border-top: 1px solid var(--line); }
+.ug-keys td:first-child { width: 34%; padding-right: 20px; white-space: nowrap; }
+.ug-toc { max-width: var(--measure); margin: 0; padding-left: 1.75em; }
+.ug-toc li { padding: 0 0 18px .35em; }
+.ug-toc li:last-child { padding-bottom: 0; }
+.ug-toc li::marker { color: var(--soft); font-variant-numeric: tabular-nums; }
+.ug-toc a { font-size: 20px; line-height: 1.35; font-weight: 640; letter-spacing: -.016em; }
+.ug-toc li span { display: block; margin-top: 4px; color: var(--soft); font-size: 17px; }
+/* The chapter before and the chapter after. */
+.ug-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 8px; }
+.ug-nav a { display: flex; align-items: center; min-height: 72px; padding: 16px 24px; border-radius: 14px; background: var(--wash); font-weight: 600; text-decoration: none; }
+.ug-nav a:hover { box-shadow: inset 0 0 0 100px rgb(128 150 185 / .16); color: var(--ink); }
+.ug-nav .next { grid-column: 2; justify-content: flex-end; text-align: right; }
+.ug-ph { max-width: 960px; margin: 24px 0 32px; padding: 32px 16px; border: 1px dashed var(--edge); border-radius: 10px; color: var(--soft); font: 14px var(--mono); text-align: center; }
 @media (max-width: 720px) {
-  .ug-nav { flex-direction: column; }
-  .ug-nav .next { text-align: left; }
+  .ug-fig { margin: 8px 0 32px; }
+  .ug-keys :is(tr, td) { display: block; }
+  .ug-keys td:first-child { width: auto; padding: 12px 0 2px; border-bottom: 0; }
+  .ug-keys td:last-child { padding: 4px 0 12px; }
+  .ug-keys tr:not(:first-child) td:first-child { border-top: 0; } .ug-keys tr:first-child td:last-child { border-top: 0; }
+  .ug-nav { grid-template-columns: 1fr; gap: 10px; }
+  .ug-nav a { min-height: 60px; } .ug-nav .next { grid-column: 1; }
 }
