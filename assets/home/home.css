@@ -175,6 +175,8 @@ h3 + p { margin-top: 8px; }
 .live .cursor { animation: cursor 1.1s steps(1, end) infinite; }
 .live.rest .cursor { animation-play-state: paused; }
 @keyframes cursor { 0% { opacity: 1; } 50% { opacity: 0; } }
+.crew-intro { margin: 10px auto 0; text-align: center; }
+.back .lead { margin-inline: auto; }
 .back { margin: clamp(48px, 5vw, 72px) auto 0; max-width: none; text-align: center; text-wrap: balance; }
 
 /* The faces blink, each in its own time, as in the app. */
